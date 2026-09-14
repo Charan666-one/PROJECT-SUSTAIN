@@ -22,5 +22,6 @@ httpx
 email-validator
 python-multipart
 anthropic
+slowapi
 pytest
 pytest-asyncio

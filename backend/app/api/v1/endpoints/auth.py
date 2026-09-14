@@ -1,12 +1,13 @@
 """Authentication — doctor registration + login (JWT)."""
 from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.security import hash_password, verify_password, create_access_token
+from app.core.rate_limit import limiter
 from app.models.admin.doctor import Doctor
 from app.schemas.auth import DoctorRegister, DoctorLogin, Token, DoctorOut
 from app.api.dependencies.auth import get_current_doctor
@@ -15,7 +16,8 @@ router = APIRouter()
 
 
 @router.post("/register", response_model=DoctorOut, status_code=status.HTTP_201_CREATED)
-async def register_doctor(data: DoctorRegister, db: AsyncSession = Depends(get_db)):
+@limiter.limit("10/minute")
+async def register_doctor(request: Request, data: DoctorRegister, db: AsyncSession = Depends(get_db)):
     existing = (await db.execute(select(Doctor).where(Doctor.email == data.email))).scalar_one_or_none()
     if existing:
         raise HTTPException(status_code=409, detail="A doctor with this email already exists")
@@ -38,7 +40,8 @@ async def register_doctor(data: DoctorRegister, db: AsyncSession = Depends(get_d
 
 
 @router.post("/login", response_model=Token)
-async def login(form: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)):
+@limiter.limit("10/minute")
+async def login(request: Request, form: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_db)):
     # OAuth2 form uses "username" — we treat it as the doctor's email.
     doctor = (await db.execute(select(Doctor).where(Doctor.email == form.username))).scalar_one_or_none()
     if not doctor or not verify_password(form.password, doctor.password_hash):
@@ -49,7 +52,8 @@ async def login(form: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = 
 
 
 @router.post("/login-json", response_model=Token)
-async def login_json(data: DoctorLogin, db: AsyncSession = Depends(get_db)):
+@limiter.limit("10/minute")
+async def login_json(request: Request, data: DoctorLogin, db: AsyncSession = Depends(get_db)):
     """JSON login for the SPA (avoids form-encoding on the frontend)."""
     doctor = (await db.execute(select(Doctor).where(Doctor.email == data.email))).scalar_one_or_none()
     if not doctor or not verify_password(data.password, doctor.password_hash):

@@ -38,3 +38,10 @@ class Settings(BaseSettings):
         extra = "ignore"
 
 settings = Settings()
+
+# Fail fast: never run production on the default signing secret (JWTs depend on it).
+if settings.APP_ENV.lower() == "production" and settings.SECRET_KEY in ("", "changeme"):
+    raise RuntimeError(
+        "SECRET_KEY must be set to a strong random value in production "
+        "(APP_ENV=production). Refusing to start with the default secret."
+    )

@@ -1,0 +1,18 @@
+# Keep the build context small and never ship local/secret state.
+**/.venv
+**/venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.git
+.github
+frontend/dist
+knowledge_base/_index
+docker
+docker-compose.yml
+.env
+.env.*
+!.env.example
+**/.DS_Store
+*.log

@@ -9,7 +9,7 @@ Hard rules enforced here:
 """
 from datetime import datetime, timedelta
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
 from sqlalchemy import select, desc
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -28,6 +28,7 @@ from app.schemas.portal import (
 from app.services.pdf import build_prescription_pdf
 from app.services.surveillance_ops import assess_and_advance
 from app.services.audit import record_event
+from app.core.rate_limit import limiter
 from app.api.dependencies.auth import get_current_patient
 
 router = APIRouter()
@@ -58,7 +59,8 @@ async def _latest_visit(db: AsyncSession, patient_id) -> Visit | None:
 
 # ---------------- Auth ----------------
 @router.post("/auth/login", response_model=PatientToken)
-async def patient_login(data: PatientLogin, db: AsyncSession = Depends(get_db)):
+@limiter.limit("10/minute")
+async def patient_login(request: Request, data: PatientLogin, db: AsyncSession = Depends(get_db)):
     patient = (await db.execute(
         select(Patient).where(Patient.phone == data.phone, Patient.access_code == data.access_code)
     )).scalars().first()

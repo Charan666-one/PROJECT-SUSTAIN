@@ -1,0 +1,21 @@
+# Lean production dependencies.
+# Excludes the heavy ML/optional deps (openai-whisper, sentence-transformers,
+# qdrant-client, boto3) — the app degrades gracefully (hashing embedder + local
+# vector store). See DEPLOY.md for the Qdrant / real-embeddings upgrade path.
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+gunicorn==22.0.0
+slowapi==0.1.9
+sqlalchemy==2.0.29
+asyncpg==0.29.0
+alembic==1.13.1
+pydantic==2.7.1
+pydantic-settings==2.2.1
+python-jose[cryptography]==3.3.0
+passlib==1.7.4
+bcrypt==4.0.1
+celery==5.3.6
+redis==5.0.4
+httpx==0.27.0
+anthropic==0.28.0
+python-multipart==0.0.9
