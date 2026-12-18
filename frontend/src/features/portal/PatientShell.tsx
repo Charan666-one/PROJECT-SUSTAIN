@@ -15,7 +15,6 @@ export default function PatientShell({ children }: { children: React.ReactNode }
   return (
     <div className="portal">
       <header className="portal-top">
-        <div className="mark">SUSTAIN<small>Patient</small></div>
         <span className="spacer" />
         <span style={{ fontSize: ".88rem", opacity: .9 }}>{patient?.full_name}</span>
         <button className="btn ghost sm" onClick={() => { logout(); navigate("/portal/login"); }}>

@@ -13,7 +13,6 @@ export default function LandingPage() {
     <div className="landing">
       {/* Top nav */}
       <header className="landing-nav">
-        <div className="mark">SUSTAIN<small>Clinic OS</small></div>
         <nav className="landing-nav-actions">
           <Link to="/portal/login" className="btn secondary sm">Patient portal</Link>
           {isDoctor

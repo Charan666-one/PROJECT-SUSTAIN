@@ -41,7 +41,6 @@ export default function LoginPage() {
     <div className="center-screen">
       <div className="auth-shell">
         <aside className="auth-brand">
-          <div className="mark">SUSTAIN<small>Clinic OS</small></div>
           <div className="lead">The calm, clinical home for your practice.</div>
           <div className="sub">Decision support that keeps you — the doctor — in control, from first visit to full recovery.</div>
           <div className="dots"><i /><i /><i /></div>

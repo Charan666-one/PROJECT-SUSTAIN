@@ -44,7 +44,6 @@ export default function DoctorShell({ children }: { children: React.ReactNode })
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Doctor navigation">
-        <div className="brand">SUSTAIN<small>Clinic OS</small></div>
         {NAV.map((n, i) =>
           "section" in n ? (
             <div className="section" key={`s${i}`}>{n.section}</div>

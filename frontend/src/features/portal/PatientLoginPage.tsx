@@ -31,7 +31,6 @@ export default function PatientLoginPage() {
     <div className="center-screen">
       <div className="auth-shell">
         <aside className="auth-brand">
-          <div className="mark">SUSTAIN<small>Patient Portal</small></div>
           <div className="lead">Your treatment, in your pocket.</div>
           <div className="sub">See your prescription, track your recovery, and tell your doctor how you're feeling.</div>
           <div className="dots"><i /><i /><i /></div>
